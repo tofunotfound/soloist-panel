@@ -23,9 +23,7 @@ Download `soloist-panel.el` and add it to your Emacs configuration:
 <details>
 <summary><strong>Nix / Home Manager</strong></summary>
 
-If you manage Emacs through Nix, add `soloist-panel` to your Emacs package build.
-
-Clone the `soloist-panel` repository somewhere within your NixOS configuration source tree and adjust `src` accordingly.
+If you manage Emacs through Nix, pass this epkgs.trivialBuild derivation to emacsWithPackages (or extraPackages in Home Manager), replacing the placeholder hash with the actual sha256 reported by Nix on the first build.
 
 **Home Manager:**
 
@@ -36,9 +34,11 @@ programs.emacs = {
     (epkgs.trivialBuild {
       pname = "soloist-panel";
       version = "unstable";
-      src = ./path/to/soloist-panel;
-    })
-  ];
+      src = pkgs.fetchurl {
+        url = "https://raw.githubusercontent.com/tofunotfound/soloist-panel/main/soloist-panel.el";
+        hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+      })
+    ];
 
   extraConfig = ''
     (require 'soloist-panel)
