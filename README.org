@@ -1,6 +1,6 @@
 * soloist-panel.el
 
-[[https://github.com/user-attachments/assets/79fbc684-439e-449f-b83a-8cc3b1086034]]
+[[https://github.com/user-attachments/assets/79fbc684-439e-449f-b83a-8cc3b1086034][Screenshot]]
 
 ** Requirements
 
